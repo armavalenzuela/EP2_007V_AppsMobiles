@@ -17,3 +17,7 @@ build/
 *.p12
 *.pfx
 .env
+
+# Credenciales de firma: nunca se suben al repositorio
+keystore.properties
+keystore-credenciales-PRIVADO.txt
