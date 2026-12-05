@@ -68,7 +68,7 @@ Esta tarea ejecuta las pruebas y falla si la cobertura de líneas de `data/repos
 ./gradlew createDebugUnitTestCoverageReport
 ```
 
-El reporte queda en `app/build/reports/coverage/test/debug/index.html`. Al momento de esta versión la cobertura es de 91.9 %.
+El reporte queda en `app/build/reports/coverage/test/debug/index.html`. Al momento de esta versión la cobertura de `data/repository` es de 91.9 % (319 de 347 líneas). La cobertura total del proyecto es de 22.8 % de líneas, porque la capa de UI y el ViewModel no tienen pruebas JVM (0 %) y la base local (`data/local`) tiene cobertura baja (11.9 %); el umbral de la rúbrica aplica solo a `data/repository`.
 
 ### 6. Pruebas de interfaz (opcionales)
 
@@ -281,14 +281,14 @@ Esta tarea ejecuta las pruebas y falla si la cobertura baja de 80 %. El reporte 
 
 Requisitos del equipo: JDK 17 o superior y Android SDK con la plataforma 35 (`local.properties` con `sdk.dir=...`, no se versiona).
 
-Pruebas JVM (JUnit 4, `kotlinx-coroutines-test`, MockWebServer y MockK) en `app/src/test`:
+Pruebas JVM (JUnit 5, Kotest, `kotlinx-coroutines-test`, MockWebServer y MockK) en `app/src/test`:
 
 - Completas (reglas de negocio, no se modifican): selector de modo local/servidor y flujos locales (`app/src/test/.../modo/`), credenciales, reglas de emisión por perfil, validación, adjuntos, firma física, canal preferente, historial y filtros, fechas, despacho simulado e integridad de la base sintética.
-- Esqueletos de la capa remota en `app/src/test/.../remote/` (`CapaRemotaTest`, `MapeadoresYServidorTest`, `RepositorioRemotoTest`): están con `@Ignore("E3: completar")` y llevan comentada la lista de casos que deben cubrir.
+- Esqueletos de la capa remota en `app/src/test/.../remote/` (`CapaRemotaTest`, `MapeadoresYServidorTest`, `RepositorioRemotoTest`): están con `@Disabled` y llevan comentada la lista de casos que deben cubrir.
 
 Prueba de interfaz (Compose UI Test) en `app/src/androidTest` (`LoginUiTest`): `./gradlew connectedDebugAndroidTest` con un emulador o dispositivo conectado.
 
-Pruebas del backend: `cd backend && npm test`.
+El backend REST aún no está en el repositorio, por lo que no hay pruebas de servidor que ejecutar.
 
 ## Cómo generar el APK firmado
 
